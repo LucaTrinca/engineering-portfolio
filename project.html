@@ -584,6 +584,139 @@
             solution: 'Designed an articulated claw mechanism, analyzed the linkage kinematics by hand to size the geometry, and validated the resulting design experimentally before integrating it into the chassis.',
           },
         ],
+        next: { id: 'detective-drones', title: 'Autonomous Detective Drones' },
+      },
+
+      'detective-drones': {
+        title: 'Autonomous Detective Drones',
+        category: 'Robotics / Computer Vision',
+        heroImage: 'images/Drone%20Hero.jpg',
+        skills: [
+          'Drone Flight Control (PID)',
+          'Sensor Fusion & Optical Flow',
+          'State Machine Design',
+          'ROS 2 & Gazebo Simulation',
+          'Computer Vision (OpenCV)',
+          'Automated Testing & Tuning',
+        ],
+        overview: [
+          'A pair of fully autonomous drones built for the ENPH 353 robot competition, where teams race through a simulated world to find and read eight clue boards. Our two-person team earned every available point and finished 2nd.',
+          'I was responsible for how the drones fly: control, sensor integration, and the state machines that take them around the course. My teammate led the vision system that finds and reads the boards, and we worked out the strategy together.',
+        ],
+        links: [
+          { label: 'GitHub Repo', href: 'https://github.com/LucaTrinca/ENPH353_Competition', icon: 'code' },
+        ],
+        gallery: [
+          { caption: 'FIG 01. Drone at a Clue Board', src: 'images/Drone%20Hero.jpg' },
+          { caption: 'FIG 02. Drone in Flight', src: 'images/Drone%20In%20Flight.jpg' },
+          { caption: 'FIG 03. Drone Routes', src: 'images/Drone%20Routes.png' },
+          { caption: 'FIG 04. Clue Board Detection', src: 'images/Drone%20Board%20Detection.png' },
+        ],
+        story: {
+          eyebrow: 'Case Study',
+          title: 'Follow the Walls, Find the Clues',
+          intro: 'A drone can fly straight over the traffic, trees, and water that slow a ground robot down. The hard part is knowing where it is. Our answer was to let the course itself do the navigating: follow its walls, reset at its corners, and trust an estimated position only when there was nothing better to measure.',
+          steps: [
+            {
+              title: 'The Task',
+              body: [
+                'Eight clue boards are spread across a simulated course with roads, a forest, a lake, and a mountain. The robot has to find each board, read the text on it, and submit the answer, with no human input and a clock running.',
+                'A ground robot has to stay on the road and avoid a truck, a pedestrian, and a wandering Baby Yoda. A drone skips the traffic rules, but it has to handle gusting wind, be flown with force commands, and work out its own position, because using true coordinates is not allowed.',
+              ],
+              figures: [
+                { src: 'images/Drone%20Course%20Map.png', caption: 'The competition course, from the ENPH 353 competition notes.' },
+              ],
+            },
+            {
+              title: 'Two Drones, One Simple Idea',
+              body: [
+                'The rules allowed two robots, so we split the course. One drone takes the four boards on the near side while the other flies the long way around and up the mountain.',
+                'Our first version flew by dead reckoning, and small errors grew until the drones missed boards. So we switched to riding the walls. Range sensors hold a set distance from the wall, and each corner gives the drone a fresh, exact position.',
+                'Landmarks handle the rest. When the downward camera sees the river, for example, the drone knows where it is and moves out to line up with the next board.',
+              ],
+              figures: [
+                { src: 'images/Drone%20Routes.png', caption: 'The two routes. Both drones start in the bottom-left corner and stay close to the walls for most of the run.' },
+                { src: 'images/Drone%20State%20Machines.png', caption: 'Simplified state machine for each drone.', wide: true },
+              ],
+            },
+            {
+              title: 'Measuring Speed from the Ground',
+              body: [
+                'Wind pushes the drone around, so commanding a force says little about how fast it is really moving. The IMU helps, but its velocity estimate drifts.',
+                'To correct it, the drone compares consecutive images from its downward camera. Phase correlation finds how far the ground shifted between frames, and the height above ground turns that shift into a real speed.',
+                'We checked the result against the simulator\'s true velocity. It was usually within 10% over grass and road, and weaker over water and while climbing. That told us where we could trust it and where to rely on walls and landmarks instead.',
+              ],
+              figures: [
+                { src: 'images/Drone%20Optical%20Flow.png', caption: 'Optical flow on two consecutive frames. The bright peak marks how far the ground moved between them.' },
+              ],
+            },
+            {
+              title: 'Reading the Boards',
+              body: [
+                'The vision system looks for a board\'s blue frame, flattens it to a straight-on view, and cuts the text into single characters. A small neural network then identifies each one.',
+                'The network was trained entirely on generated boards that were blurred, tilted, shaded, and shrunk to look like what a moving drone sees. That gave us plenty of varied training data without labelling thousands of photos by hand.',
+              ],
+              figures: [
+                { src: 'images/Drone%20Board%20Detection.png', caption: 'Finding a board: the readable one passes, and the one facing away is rejected.' },
+                { src: 'images/Drone%20Character%20Segmentation.png', caption: 'From board to characters, ready for the neural network.' },
+              ],
+            },
+            {
+              title: 'Test, Measure, Repeat',
+              body: [
+                'Every major change was tested over a batch of full runs, with the logs showing where time was lost and why boards were missed. Changes that made the drones faster but less reliable did not stay.',
+                'The gains came from many small fixes: turning during takeoff, climbing while crossing to the mountain, and flying faster along walls with no boards. Together they cut a typical run from about 107 seconds to 57.',
+              ],
+              figures: [
+                { src: 'images/Drone%20In%20Flight.jpg', caption: 'A drone in flight over the road section of the course.' },
+              ],
+            },
+            {
+              title: 'Competition Day',
+              body: [
+                'The drones flew the way they had in testing. They read all eight boards and earned every available point in under a minute. Only one team was faster.',
+                'That team skipped the walls and flew directly between boards. Another used a Kalman filter to combine sensors much like ours into a better velocity estimate. That is what I would build next: with a position estimate we could trust, the drones could leave the walls and take the direct route.',
+              ],
+              stats: [
+                { value: '2nd', label: 'Place overall' },
+                { value: '57 / 57', label: 'Points scored' },
+                { value: '59 s', label: 'Competition run' },
+              ],
+              // To add the run video: save it as video/detective-drones-run.mp4
+              // and delete "comingSoon: true" below.
+              videos: [
+                { comingSoon: true, src: 'video/detective-drones-run.mp4', poster: 'images/web/Drone%20Hero.jpg', orientation: 'landscape', caption: 'A full autonomous run of the ENPH 353 course.' },
+              ],
+              figures: [],
+            },
+          ],
+        },
+        challenges: [
+          {
+            icon: 'air',
+            title: 'Flying in Gusts',
+            problem: 'We tried making the drone heavier to resist the wind, but it made no difference: the simulated wind force scales with mass.',
+            solution: 'Estimated the wind from the gap between commanded and measured acceleration, then added an opposing force to cancel it.',
+          },
+          {
+            icon: 'texture',
+            title: 'Ground with Nothing to Track',
+            problem: 'Over plain painted ground, the downward camera had almost no detail to follow, so the drone could believe it was standing still while speeding up.',
+            solution: 'Ignored camera readings in directions with too little detail and used distances to nearby walls to fix both position and speed.',
+          },
+          {
+            icon: 'call_split',
+            title: 'Two Drones in One Space',
+            problem: 'Both drones start in the same corner, where a gust at takeoff could push them into each other or into each other\'s path.',
+            solution: 'Moved the starting positions apart and held the second drone until the first was clear.',
+          },
+          {
+            icon: 'restart_alt',
+            title: 'Getting Unstuck',
+            problem: 'Occasionally a drone caught on a tree or wall, which stopped its state machine from moving on and ended the run.',
+            solution: 'Added a watchdog that notices when the drone has stopped making progress and backs it away so it can continue.',
+          },
+        ],
         next: { id: 'computational-physics', title: 'Computational Physics Project' },
       },
 
@@ -1042,6 +1175,18 @@
       const videoEl = v => {
         const fig = document.createElement('figure');
         fig.className = 'space-y-3';
+        // Holds the video's place until the file is added.
+        if (v.comingSoon) {
+          fig.innerHTML = `
+            <div class="relative aspect-video overflow-hidden rounded-2xl shadow-lg shadow-black/10 bg-black">
+              <img src="${v.poster}" alt="" loading="lazy" class="w-full h-full object-cover opacity-40">
+              <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
+                <span class="material-symbols-outlined text-5xl" aria-hidden="true">play_circle</span>
+                <span class="font-label text-xs font-extrabold tracking-widest uppercase">Video coming soon</span>
+              </div>
+            </div>`;
+          return fig;
+        }
         const vid = document.createElement('video');
         vid.className = `rounded-2xl shadow-lg shadow-black/10 bg-black w-full mx-auto ${v.orientation === 'portrait' ? 'max-w-sm' : ''}`;
         Object.assign(vid, { controls: true, muted: true, playsInline: true, loop: true, preload: 'none', src: v.src });
