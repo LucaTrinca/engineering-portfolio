@@ -217,15 +217,6 @@
       </div>
     </section>
 
-    <!-- Report, shown page by page (only rendered when the project defines one) -->
-    <section id="report-section" class="bg-surface-container py-24 hidden">
-      <div class="max-w-5xl mx-auto px-4 sm:px-8">
-        <h2 class="font-label text-primary text-[0.75rem] font-extrabold tracking-[0.2em] uppercase mb-4">Write-Up</h2>
-        <h3 class="font-headline text-4xl md:text-5xl font-extrabold text-on-surface tracking-tighter mb-12">Report</h3>
-        <div id="report-pages" class="space-y-4 sm:space-y-6"></div>
-      </div>
-    </section>
-
     <!-- Section 3c: Case study (only rendered when the project defines one) -->
     <section id="story-section" class="max-w-7xl mx-auto px-8 py-24 border-b border-gray-200/50 hidden">
       <div class="max-w-3xl mb-20">
@@ -265,6 +256,15 @@
       <h2 class="font-label text-primary text-[0.75rem] font-extrabold tracking-[0.2em] uppercase mb-16">The Engineering Journey</h2>
       <div id="challenges-grid" class="grid grid-cols-1 md:grid-cols-2 gap-12">
         <!-- injected by JS -->
+      </div>
+    </section>
+
+    <!-- Report, shown page by page (only rendered when the project defines one) -->
+    <section id="report-section" class="bg-surface-container py-24 hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8">
+        <h2 class="font-label text-primary text-[0.75rem] font-extrabold tracking-[0.2em] uppercase mb-4">Write-Up</h2>
+        <h3 class="font-headline text-4xl md:text-5xl font-extrabold text-on-surface tracking-tighter mb-12">Report</h3>
+        <div id="report-pages" class="space-y-4 sm:space-y-6"></div>
       </div>
     </section>
 
@@ -605,6 +605,7 @@
         ],
         links: [
           { label: 'GitHub Repo', href: 'https://github.com/LucaTrinca/ENPH353_Competition', icon: 'code' },
+          { label: 'Open Report PDF', href: 'docs/ENPH%20353%20Final%20Report.pdf', icon: 'description' },
         ],
         gallery: [
           { caption: 'FIG 01. Drone at a Clue Board', src: 'images/Drone%20Hero.jpg' },
@@ -691,32 +692,7 @@
             },
           ],
         },
-        challenges: [
-          {
-            icon: 'air',
-            title: 'Flying in Gusts',
-            problem: 'We tried making the drone heavier to resist the wind, but it made no difference: the simulated wind force scales with mass.',
-            solution: 'Estimated the wind from the gap between commanded and measured acceleration, then added an opposing force to cancel it.',
-          },
-          {
-            icon: 'texture',
-            title: 'Ground with Nothing to Track',
-            problem: 'Over plain painted ground, the downward camera had almost no detail to follow, so the drone could believe it was standing still while speeding up.',
-            solution: 'Ignored camera readings in directions with too little detail and used distances to nearby walls to fix both position and speed.',
-          },
-          {
-            icon: 'call_split',
-            title: 'Two Drones in One Space',
-            problem: 'Both drones start in the same corner, where a gust at takeoff could push them into each other or into each other\'s path.',
-            solution: 'Moved the starting positions apart and held the second drone until the first was clear.',
-          },
-          {
-            icon: 'restart_alt',
-            title: 'Getting Unstuck',
-            problem: 'Occasionally a drone caught on a tree or wall, which stopped its state machine from moving on and ended the run.',
-            solution: 'Added a watchdog that notices when the drone has stopped making progress and backs it away so it can continue.',
-          },
-        ],
+        report: { path: 'images/report-353/page-', pages: 17, width: 1600, height: 2262 },
         next: { id: 'computational-physics', title: 'Computational Physics Project' },
       },
 
