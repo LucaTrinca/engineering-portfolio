@@ -566,6 +566,80 @@
             solution: 'Designed an articulated claw mechanism, analyzed the linkage kinematics by hand to size the geometry, and validated the resulting design experimentally before integrating it into the chassis.',
           },
         ],
+        next: { id: 'computational-physics', title: 'Computational Physics Project' },
+      },
+
+      'computational-physics': {
+        title: 'Computational Physics Project',
+        category: 'MATLAB / Numerical Simulation',
+        heroImage: 'images/Quantum%20Hero.png',
+        skills: [
+          'MATLAB & Scientific Computing',
+          'Finite-Difference PDE Solvers',
+          'Convergence Testing & Validation',
+          'Scientific Visualization',
+        ],
+        overview: [
+          'A MATLAB simulator that solves the time-dependent Schrödinger equation to show how a quantum particle moves, reflects, and interferes with itself. Built for PHYS 410 (Computational Physics) at UBC.',
+        ],
+        links: [
+          { label: 'Read the Full Report', href: 'docs/Computational%20Physics%20Report.pdf', icon: 'description' },
+        ],
+        gallery: [
+          { caption: 'FIG 01. Double-Slit Interference', src: 'images/Quantum%20Double%20Slit.png' },
+          { caption: 'FIG 02. Scattering off a Barrier', src: 'images/Quantum%20Barrier.png' },
+          { caption: 'FIG 03. Passing over a Well', src: 'images/Quantum%20Well.png' },
+        ],
+        story: {
+          eyebrow: 'Case Study',
+          title: 'Simulating Quantum Waves',
+          intro: 'The highlights are below. The full theory, method, and results are in the report.',
+          steps: [
+            {
+              title: 'The Solver',
+              body: [
+                'I used the Alternating Direction Implicit (ADI) method, which splits each 2D time step into fast 1D solves along x and then y. Against a known exact solution, halving the grid spacing and time step cut the error by about 4×, as expected for a second-order method.',
+              ],
+              stats: [
+                { value: '3.99×', label: 'Less error per refinement, finest grids' },
+                { value: '< 10⁻¹²', label: 'Relative drift in total probability' },
+              ],
+              figures: [
+                { src: 'images/Quantum%20Convergence.png', caption: 'Error against the exact solution at four grid resolutions.' },
+              ],
+            },
+            {
+              title: 'Double Slit',
+              body: [
+                'A single wave packet hits a plate with two narrow openings. The waves leaving each slit overlap, reinforcing in some places and cancelling in others, which forms the classic interference bands.',
+              ],
+              videos: [
+                { src: 'video/quantum-double-slit.mp4', poster: 'images/web/Quantum%20Double%20Slit.png', orientation: 'landscape', caption: 'Interference bands forming beyond the two slits.' },
+              ],
+              figures: [],
+            },
+            {
+              title: 'Barrier and Well',
+              body: [
+                'A classical particle with the packet\'s average energy would always bounce off this barrier and always cross this well. The quantum packet does a bit of both each time: part of it reflects and part gets through.',
+              ],
+              videos: [
+                { src: 'video/quantum-barrier.mp4', poster: 'images/web/Quantum%20Barrier.png', orientation: 'landscape', caption: 'Barrier: the packet splits into reflected and transmitted parts.' },
+                { src: 'video/quantum-well.mp4', poster: 'images/web/Quantum%20Well.png', orientation: 'landscape', caption: 'Well: most of the packet passes over, with a weaker reflection.' },
+              ],
+              figures: [],
+            },
+            {
+              title: 'Theory vs. Simulation',
+              body: [
+                'Across 251 1D simulations of deeper and deeper wells, the time spent inside peaked at certain depths, where the wave resonates. From the third resonance onward, theory predicted the peaks to within 0.02 in ln|V₀|.',
+              ],
+              figures: [
+                { src: 'images/Quantum%20Resonance.png', caption: 'Time spent in the well against well depth, with predicted resonances dashed. The broad bump on the left is a separate effect: part of the wave trapped in the shallow well.' },
+              ],
+            },
+          ],
+        },
         next: { id: 'electric-piano', title: 'Electric Piano' },
       },
 
@@ -803,6 +877,11 @@
     ]);
     heroImg.alt = `Project Hero: ${project.title}`;
     document.getElementById('hero-title').textContent = project.title;
+    // Titles with a very long word get a smaller size on phones so they do not clip.
+    const fitTitle = (el, title) => {
+      if (title.split(' ').some(w => w.length > 11)) el.classList.replace('text-5xl', 'text-4xl'), el.classList.add('sm:text-5xl');
+    };
+    fitTitle(document.getElementById('hero-title'), project.title);
     document.getElementById('hero-category').textContent = project.category;
 
     // Skills
@@ -1064,6 +1143,7 @@
 
     // Next project
     document.getElementById('next-title').textContent = project.next.title;
+    fitTitle(document.getElementById('next-title'), project.next.title);
     document.getElementById('next-link').href = `project.html?id=${project.next.id}`;
 
     // ── Lightbox ─────────────────────────────────────────────────────────────
