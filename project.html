@@ -174,7 +174,7 @@
     </section>
 
     <!-- Section 3: Visual Documentation (Gallery) -->
-    <section class="bg-surface-container-low py-24 border-y border-gray-200/50">
+    <section id="gallery-section" class="bg-surface-container-low py-24 border-y border-gray-200/50">
       <div class="max-w-7xl mx-auto px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
@@ -205,6 +205,24 @@
           </div>
           <div class="grid grid-cols-4 sm:grid-cols-6 gap-4" id="gallery-thumbs"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- Movies (replace the gallery when the project defines them) -->
+    <section id="movies-section" class="bg-surface-container-low py-24 border-y border-gray-200/50 hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8">
+        <h2 class="font-label text-primary text-[0.75rem] font-extrabold tracking-[0.2em] uppercase mb-4">Visuals</h2>
+        <h3 class="font-headline text-4xl md:text-5xl font-extrabold text-on-surface tracking-tighter mb-12">Simulations</h3>
+        <div id="movies-list" class="space-y-14"></div>
+      </div>
+    </section>
+
+    <!-- Report, shown page by page (only rendered when the project defines one) -->
+    <section id="report-section" class="bg-surface-container py-24 hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8">
+        <h2 class="font-label text-primary text-[0.75rem] font-extrabold tracking-[0.2em] uppercase mb-4">Write-Up</h2>
+        <h3 class="font-headline text-4xl md:text-5xl font-extrabold text-on-surface tracking-tighter mb-12">Report</h3>
+        <div id="report-pages" class="space-y-4 sm:space-y-6"></div>
       </div>
     </section>
 
@@ -583,63 +601,19 @@
           'A MATLAB simulator that solves the time-dependent Schrödinger equation to show how a quantum particle moves, reflects, and interferes with itself. Built for PHYS 410 (Computational Physics) at UBC.',
         ],
         links: [
-          { label: 'Read the Full Report', href: 'docs/Computational%20Physics%20Report.pdf', icon: 'description' },
+          { label: 'Open Report PDF', href: 'docs/Computational%20Physics%20Report.pdf', icon: 'description' },
         ],
         gallery: [
           { caption: 'FIG 01. Double-Slit Interference', src: 'images/Quantum%20Double%20Slit.png' },
           { caption: 'FIG 02. Scattering off a Barrier', src: 'images/Quantum%20Barrier.png' },
           { caption: 'FIG 03. Passing over a Well', src: 'images/Quantum%20Well.png' },
         ],
-        story: {
-          eyebrow: 'Case Study',
-          title: 'Simulating Quantum Waves',
-          intro: 'The highlights are below. The full theory, method, and results are in the report.',
-          steps: [
-            {
-              title: 'The Solver',
-              body: [
-                'I used the Alternating Direction Implicit (ADI) method, which splits each 2D time step into fast 1D solves along x and then y. Against a known exact solution, halving the grid spacing and time step cut the error by about 4×, as expected for a second-order method.',
-              ],
-              stats: [
-                { value: '3.99×', label: 'Less error per refinement, finest grids' },
-                { value: '< 10⁻¹²', label: 'Relative drift in total probability' },
-              ],
-              figures: [
-                { src: 'images/Quantum%20Convergence.png', caption: 'Error against the exact solution at four grid resolutions.' },
-              ],
-            },
-            {
-              title: 'Double Slit',
-              body: [
-                'A single wave packet hits a plate with two narrow openings. The waves leaving each slit overlap, reinforcing in some places and cancelling in others, which forms the classic interference bands.',
-              ],
-              videos: [
-                { src: 'video/quantum-double-slit.mp4', poster: 'images/web/Quantum%20Double%20Slit.png', orientation: 'landscape', caption: 'Interference bands forming beyond the two slits.' },
-              ],
-              figures: [],
-            },
-            {
-              title: 'Barrier and Well',
-              body: [
-                'A classical particle with the packet\'s average energy would always bounce off this barrier and always cross this well. The quantum packet does a bit of both each time: part of it reflects and part gets through.',
-              ],
-              videos: [
-                { src: 'video/quantum-barrier.mp4', poster: 'images/web/Quantum%20Barrier.png', orientation: 'landscape', caption: 'Barrier: the packet splits into reflected and transmitted parts.' },
-                { src: 'video/quantum-well.mp4', poster: 'images/web/Quantum%20Well.png', orientation: 'landscape', caption: 'Well: most of the packet passes over, with a weaker reflection.' },
-              ],
-              figures: [],
-            },
-            {
-              title: 'Theory vs. Simulation',
-              body: [
-                'Across 251 1D simulations of deeper and deeper wells, the time spent inside peaked at certain depths, where the wave resonates. From the third resonance onward, theory predicted the peaks to within 0.02 in ln|V₀|.',
-              ],
-              figures: [
-                { src: 'images/Quantum%20Resonance.png', caption: 'Time spent in the well against well depth, with predicted resonances dashed. The broad bump on the left is a separate effect: part of the wave trapped in the shallow well.' },
-              ],
-            },
-          ],
-        },
+        movies: [
+          { src: 'video/quantum-double-slit.mp4', poster: 'images/web/Quantum%20Double%20Slit.png', caption: 'Double slit: interference bands forming beyond the plate.' },
+          { src: 'video/quantum-barrier.mp4', poster: 'images/web/Quantum%20Barrier.png', caption: 'Barrier: the packet splits into reflected and transmitted parts.' },
+          { src: 'video/quantum-well.mp4', poster: 'images/web/Quantum%20Well.png', caption: 'Well: most of the packet passes over, with a weaker reflection.' },
+        ],
+        report: { path: 'images/report/page-', pages: 22, width: 1600, height: 2071 },
         next: { id: 'electric-piano', title: 'Electric Piano' },
       },
 
@@ -982,6 +956,47 @@
       document.getElementById('video-title').textContent = project.video.title;
       document.getElementById('video-caption').textContent = project.video.caption;
       section.classList.remove('hidden');
+    }
+
+    // Movies and report pages (optional).
+    if (project.movies) {
+      const list = document.getElementById('movies-list');
+      project.movies.forEach(v => {
+        const fig = document.createElement('figure');
+        fig.className = 'space-y-4';
+        const vid = document.createElement('video');
+        vid.className = 'rounded-2xl shadow-lg shadow-black/10 bg-black w-full';
+        Object.assign(vid, { controls: true, muted: true, playsInline: true, loop: true, preload: 'none', poster: v.poster, src: v.src });
+        const cap = document.createElement('figcaption');
+        cap.className = 'font-body text-base leading-relaxed text-on-surface-variant/80 px-1';
+        cap.textContent = v.caption;
+        fig.append(vid, cap);
+        list.appendChild(fig);
+      });
+      // Play each movie only while it is on screen, unless the visitor prefers less motion.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+          if (e.isIntersecting) e.target.play().catch(() => {});
+          else e.target.pause();
+        }), { threshold: 0.5 });
+        list.querySelectorAll('video').forEach(v => io.observe(v));
+      }
+      document.getElementById('movies-section').classList.remove('hidden');
+      document.getElementById('gallery-section').classList.add('hidden');
+    }
+    if (project.report) {
+      const { path, pages, width, height } = project.report;
+      for (let n = 1; n <= pages; n++) {
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.width = width;
+        img.height = height;
+        img.alt = `Report page ${n} of ${pages}`;
+        img.className = 'w-full h-auto bg-white rounded-lg shadow-md shadow-black/5';
+        img.src = `${path}${String(n).padStart(2, '0')}.png`;
+        document.getElementById('report-pages').appendChild(img);
+      }
+      document.getElementById('report-section').classList.remove('hidden');
     }
 
     // Case study (optional). Steps alternate text/figure sides on wide screens.
